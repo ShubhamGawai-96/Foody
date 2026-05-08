@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Foody — Screen Mockups</title>
+<style>
+  /* ============================================================
+     Design tokens — taken verbatim from tokens.ts
+     ============================================================ */
+  :root {
+    --primary: #f59e0b;
+    --primary-dark: #d97706;
+    --primary-soft: #fef3c7;
+    --text: #171717;
+    --text-muted: #525252;
+    --text-subtle: #737373;
+    --border: #e5e7eb;
+    --divider: #f3f4f6;
+    --surface: #ffffff;
+    --surface-muted: #fafafa;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+  }
+
+  /* Page layout - dark backdrop so phones pop */
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    background: #0f1115;
+    color: #e5e7eb;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  h1.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  p.page-subtitle {
+    color: #8b8e96;
+    margin: 0 0 40px;
+    max-width: 640px;
+    line-height: 1.55;
+  }
+
+  /* Phone frame */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 56px 32px;
+    align-items: start;
+  }
+
+  .phone-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .phone-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6b7280;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .phone-name {
+    font-size: 16px;
+    color: #e5e7eb;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+  .phone-sub {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+    text-align: center;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .phone {
+    width: 320px;
+    height: 660px;
+    background: #000;
+    border-radius: 38px;
+    padding: 8px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 24px 64px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    color: var(--text);
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 22px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* Notch */
+  .notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88px;
+    height: 24px;
+    background: #000;
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+  }
+
+  /* Screen content scroll area */
+  .screen-body {
+    height: calc(100% - 28px);
+    overflow: hidden;
+  }
+
+  /* ============================================================
+     Reused atoms
+     ============================================================ */
+  .h-padded { padding: 0 16px; }
+
+  .button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .button.secondary {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .button.ghost {
+    background: transparent;
+    color: var(--primary);
+  }
+  .button.cta-pill {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .pill {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     Screen 1: Splash / Welcome
+     ============================================================ */
+  .splash {
+    background: var(--primary);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  .splash-ring {
+    width: 200px;
+    height: 200px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .splash-ring-inner {
+    width: 160px;
+    height: 160px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .splash-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 999px;
+    background-image: url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400");
+    background-size: cover;
+    background-position: center;
+  }
+  .splash-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-top: 24px;
+    letter-spacing: -0.02em;
+  }
+  .splash-tag {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+
+  /* ============================================================
+     Screen 2: Sign in
+     ============================================================ */
+  .signin {
+    padding: 64px 24px 0;
+    height: 100%;
+    background: var(--surface);
+  }
+  .signin h1 {
+    font-size: 28px;
+    margin: 0 0 6px;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .signin p.subtitle {
+    color: var(--text-subtle);
+    margin: 0 0 28px;
+    font-size: 14px;
+  }
+  .input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--text);
+    background: white;
+    outline: none;
+  }
+  .input::placeholder { color: var(--text-subtle); }
+
+  .signin .toggle-link {
+    text-align: center;
+    color: var(--primary);
+    font-size: 13px;
+    margin-top: 16px;
+    font-weight: 500;
+  }
+
+  /* ============================================================
+     Screen 3: Home
+     ============================================================ */
+  .home {
+    padding: 14px 0 0;
+    background: var(--surface);
+    height: 100%;
+    overflow-y: auto;
+  }
+  .home::-webkit-scrollbar { display: none; }
+
+  .home-top {
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-image: url("https://api.dicebear.com/7.x/initials/svg?seed=PD&backgroundColor=fbbf24&textColor=ffffff");
+    background-size: cover;
+  }
+  .bell-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--text-muted);
+  }
+
+  .greeting {
+    padding: 16px;
+  }
+  .greeting .hello { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .greeting .line {
+    font-size: 26px;
+    color: var(--text-muted);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .greeting .home-accent { color: var(--primary); }
+
+  .search-bar {
+    margin: 16px;
+    background: var(--surface-muted);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+  }
+  .search-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    font-size: 13px;
+    outline: none;
+    color: var(--text);
+  }
+  .search-bar .search-icon {
+    width: 32px;
+    height: 32px;
+    background: white;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .categories {
+    display: flex;
+    gap: 12px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 16px;
+  }
+  .categories::-webkit-scrollbar { display: none; }
+  .category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .category-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    overflow: hidden;
+  }
+  .category.active .category-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .category-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .recipe-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 8px 16px;
+  }
+
+  .masonry {
+    column-count: 2;
+    column-gap: 12px;
+    padding: 0 16px 16px;
+  }
+  .masonry .card {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .card-img {
+    width: 100%;
+    border-radius: 24px;
+    background: var(--surface-muted);
+    background-size: cover;
+    background-position: center;
+  }
+  .card-img.tall { height: 160px; }
+  .card-img.short { height: 110px; }
+  .card-title {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 6px 4px 0;
+  }
+
+  /* Banner placeholder (ad) */
+  .ad-banner {
+    margin: 12px 16px 0;
+    background: var(--surface-muted);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-subtle);
+  }
+  .ad-banner::before { content: "Ad — "; font-weight: 600; }
+
+  /* ============================================================
+     Screen 4: Recipe details (with order/buy cards)
+     ============================================================ */
+  .recipe-hero {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    position: relative;
+  }
+  .recipe-back, .recipe-heart {
+    position: absolute;
+    top: 44px;
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .recipe-back { left: 14px; color: var(--primary); }
+  .recipe-heart { right: 14px; color: #d1d5db; }
+  .recipe-heart.liked { color: var(--danger); }
+
+  .recipe-body {
+    padding: 18px 16px 24px;
+  }
+  .recipe-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 4px;
+  }
+  .recipe-area {
+    font-size: 13px;
+    color: var(--text-subtle);
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+
+  .recipe-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .stat-pill {
+    background: #fcd34d;
+    border-radius: 999px;
+    padding: 6px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .stat-pill .icon-wrap {
+    background: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .stat-pill .stat-num { font-size: 13px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+  .stat-pill .stat-label { font-size: 9px; font-weight: 700; color: var(--text-muted); }
+
+  /* Order/buy action cards (the new design) */
+  .action-card {
+    display: flex;
+    background: var(--primary-soft);
+    border-radius: 16px;
+    padding: 14px;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .action-emoji { font-size: 26px; }
+  .action-content { flex: 1; }
+  .action-title { font-weight: 600; font-size: 14px; color: var(--text); }
+  .action-sub { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+  .action-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .action-cta {
+    background: var(--primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 11px;
+    border: none;
+  }
+  .action-more {
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 11px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .ingredients-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 18px 0 10px;
+  }
+  .ingredient-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ingredient-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #fcd34d;
+  }
+  .ingredient-text {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .ingredient-text strong { font-weight: 800; }
+
+  /* ============================================================
+     Screen 5: Profile (Subscribe removed)
+     ============================================================ */
+  .profile-screen {
+    background: var(--surface);
+    height: 100%;
+    overflow-y: auto;
+  }
+  .profile-screen::-webkit-scrollbar { display: none; }
+
+  .profile-header {
+    padding: 32px 24px;
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid var(--divider);
+  }
+  .profile-avatar-lg {
+    width: 80px;
+    height: 80px;
+    border-radius: 999px;
+    margin: 0 auto 12px;
+    background-image: url("https://api.dicebear.com/7.x/initials/svg?seed=ML&backgroundColor=f59e0b&textColor=ffffff");
+    background-size: cover;
+  }
+  .profile-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .profile-bio {
+    font-size: 13px;
+    color: var(--text-subtle);
+    margin-top: 6px;
+  }
+  .profile-stats {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 18px;
+  }
+  .profile-stat-num {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .profile-stat-label {
+    font-size: 11px;
+    color: var(--text-subtle);
+  }
+  .profile-cta {
+    margin-top: 16px;
+  }
+
+  .profile-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 16px;
+  }
+  .recipe-list-row {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin: 0 12px 8px;
+    background: var(--surface-muted);
+    border-radius: 12px;
+    gap: 12px;
+  }
+  .recipe-list-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+  }
+  .recipe-list-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ============================================================
+     Screen 6: Empty feed (the empty state)
+     ============================================================ */
+  .empty-state {
+    height: 100%;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 32px;
+    text-align: center;
+  }
+  .empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin-bottom: 16px;
+  }
+  .empty-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 6px;
+  }
+  .empty-sub {
+    font-size: 13px;
+    color: var(--text-subtle);
+    line-height: 1.55;
+    max-width: 240px;
+    margin: 0 0 20px;
+  }
+  .empty-cta {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* ============================================================
+     Screen 7: Skeleton loading state
+     ============================================================ */
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .skeleton {
+    background: var(--surface-muted);
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  .skeleton-home { padding: 16px; }
+  .sk-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .sk-circle { width: 36px; height: 36px; border-radius: 999px; }
+  .sk-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .sk-bar { height: 16px; border-radius: 8px; }
+  .sk-bar-search { height: 40px; border-radius: 999px; margin-top: 16px; }
+  .sk-cats { display: flex; gap: 12px; margin-top: 16px; }
+  .sk-cat { width: 56px; height: 56px; border-radius: 999px; }
+  .sk-cards { display: flex; gap: 12px; margin-top: 24px; }
+  .sk-card-col { flex: 1; }
+  .sk-card { border-radius: 20px; }
+
+  /* ============================================================
+     Screen 8: Create recipe
+     ============================================================ */
+  .create-screen {
+    padding: 16px;
+    height: 100%;
+    background: var(--surface);
+    overflow-y: auto;
+  }
+  .create-screen::-webkit-scrollbar { display: none; }
+  .create-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 8px 0 16px;
+    color: var(--text);
+  }
+  .create-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin: 12px 0 6px;
+  }
+  .create-add {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 4px;
+    cursor: pointer;
+  }
+
+  /* ============================================================
+     Screen 9: Feed (Following only, Subscribing removed)
+     ============================================================ */
+  .feed { background: var(--surface); height: 100%; overflow-y: auto; }
+  .feed::-webkit-scrollbar { display: none; }
+  .feed-tab-bar {
+    display: flex;
+    padding: 12px;
+    border-bottom: 1px solid var(--divider);
+    gap: 8px;
+  }
+  .feed-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .feed-card {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    margin: 12px;
+    overflow: hidden;
+  }
+  .feed-card-img {
+    width: 100%;
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+  }
+  .feed-card-body { padding: 12px; }
+  .feed-card-owner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .feed-card-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background-size: cover;
+  }
+  .feed-card-name {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .feed-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 4px;
+  }
+  .feed-card-desc {
+    font-size: 12px;
+    color: var(--text-subtle);
+    line-height: 1.5;
+  }
+
+  /* Provider picker bottom-sheet (overlay) */
+  .sheet {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    padding: 16px;
+    padding-bottom: 32px;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.12);
+  }
+  .sheet-grabber {
+    width: 40px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+  .sheet-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .provider-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--divider);
+    gap: 12px;
+  }
+  .provider-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .provider-name { flex: 1; font-weight: 600; font-size: 13px; }
+  .provider-arrow { color: var(--text-subtle); }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+  }
+
+  /* Section dividers */
+  .section-heading {
+    margin: 64px 0 24px;
+    border-top: 1px solid #1f2229;
+    padding-top: 32px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9ca3af;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1 class="page-title">Foody — Screen Mockups</h1>
+<p class="page-subtitle">
+  Pixel-faithful mockups of every screen in the current app, rendered with the
+  exact colors, spacing, and typography from <code>tokens.ts</code>.
+  Each phone shows a real screen from the codebase. The mockups reflect every
+  decision we made: Subscribe hidden, App Open ads removed, order/buy collapsed
+  into action cards, skeleton loaders, real empty states.
+</p>
+
+<div class="section-heading">Onboarding</div>
+
+<div class="grid">
+
+  <!-- Splash -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 1</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen splash">
+        <div class="splash-ring">
+          <div class="splash-ring-inner">
+            <div class="splash-img"></div>
+          </div>
+        </div>
+        <div class="splash-title">Foody</div>
+        <div class="splash-tag">Food is always right</div>
+      </div>
+    </div>
+    <div class="phone-name">Splash / Welcome</div>
+    <div class="phone-sub">Animated rings expand on launch, then auto-routes to Home after 2.5s</div>
+  </div>
+
+  <!-- Sign in -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 2</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>9:41</span><span>● ● ●</span>
+        </div>
+        <div class="signin">
+          <h1>Welcome back</h1>
+          <p class="subtitle">Sign in to share recipes</p>
+          <input class="input" placeholder="Email" />
+          <input class="input" placeholder="Password" type="password" />
+          <button class="button" style="margin-top: 8px;">Sign in</button>
+          <div class="toggle-link">Don't have an account? Sign up</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Sign In</div>
+    <div class="phone-sub">Firebase Auth backs this — same screen handles sign-up via the toggle</div>
+  </div>
+
+</div>
+
+<div class="section-heading">Browse</div>
+
+<div class="grid">
+
+  <!-- Home (loaded) -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 3</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>9:41</span><span>● ● ●</span>
+        </div>
+        <div class="screen-body home">
+          <div class="home-top">
+            <div class="avatar"></div>
+            <svg class="bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+          </div>
+          <div class="greeting">
+            <div class="hello">Hello, Pradeep!</div>
+            <div class="line">Make your own food</div>
+            <div class="line">Stay at <span class="home-accent">home</span></div>
+          </div>
+          <div class="search-bar">
+            <input placeholder="Search any recipe" />
+            <div class="search-icon">🔍</div>
+          </div>
+          <div class="categories">
+            <div class="category active">
+              <div class="category-circle" style="background-image: url('https://www.themealdb.com/images/category/beef.png'); background-size: cover;"></div>
+              <div class="category-label">Beef</div>
+            </div>
+            <div class="category">
+              <div class="category-circle" style="background-image: url('https://www.themealdb.com/images/category/chicken.png'); background-size: cover;"></div>
+              <div class="category-label">Chicken</div>
+            </div>
+            <div class="category">
+              <div class="category-circle" style="background-image: url('https://www.themealdb.com/images/category/dessert.png'); background-size: cover;"></div>
+              <div class="category-label">Dessert</div>
+            </div>
+            <div class="category">
+              <div class="category-circle" style="background-image: url('https://www.themealdb.com/images/category/pasta.png'); background-size: cover;"></div>
+              <div class="category-label">Pasta</div>
+            </div>
+          </div>
+          <div class="recipe-section-title">Recipes</div>
+          <div class="masonry">
+            <div class="card">
+              <div class="card-img tall" style="background-image: url('https://www.themealdb.com/images/media/meals/uvuyxu1503067369.jpg');"></div>
+              <div class="card-title">Beef Brisket Pot Roast</div>
+            </div>
+            <div class="card">
+              <div class="card-img short" style="background-image: url('https://www.themealdb.com/images/media/meals/sytuqu1511553755.jpg');"></div>
+              <div class="card-title">Beef and Mustard Pie</div>
+            </div>
+            <div class="card">
+              <div class="card-img short" style="background-image: url('https://www.themealdb.com/images/media/meals/wrssvt1511556563.jpg');"></div>
+              <div class="card-title">Beef Stroganoff</div>
+            </div>
+            <div class="card">
+              <div class="card-img tall" style="background-image: url('https://www.themealdb.com/images/media/meals/wxywrq1468235067.jpg');"></div>
+              <div class="card-title">Beef Wellington</div>
+            </div>
+          </div>
+          <div class="ad-banner">
+            Banner placement (home_feed_bottom)
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Home</div>
+    <div class="phone-sub">Greeting reads from Firebase user. Banner ad sits below the masonry — never on the recipe screen itself</div>
+  </div>
+
+  <!-- Home skeleton -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 4</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>9:41</span><span>● ● ●</span>
+        </div>
+        <div class="screen-body">
+          <div class="skeleton-home">
+            <div class="sk-row">
+              <div class="skeleton sk-circle"></div>
+              <div class="skeleton" style="width: 28px; height: 28px; border-radius: 999px;"></div>
+            </div>
+            <div class="sk-stack">
+              <div class="skeleton sk-bar" style="width: 40%;"></div>
+              <div class="skeleton sk-bar" style="width: 70%; height: 24px;"></div>
+              <div class="skeleton sk-bar" style="width: 50%; height: 24px;"></div>
+            </div>
+            <div class="skeleton sk-bar-search"></div>
+            <div class="sk-cats">
+              <div class="skeleton sk-cat"></div>
+              <div class="skeleton sk-cat"></div>
+              <div class="skeleton sk-cat"></div>
+              <div class="skeleton sk-cat"></div>
+              <div class="skeleton sk-cat"></div>
+            </div>
+            <div class="sk-cards">
+              <div class="sk-card-col">
+                <div class="skeleton sk-card" style="height: 200px;"></div>
+                <div class="skeleton sk-bar" style="width: 80%; height: 12px; margin-top: 8px;"></div>
+              </div>
+              <div class="sk-card-col">
+                <div class="skeleton sk-card" style="height: 130px;"></div>
+                <div class="skeleton sk-bar" style="width: 70%; height: 12px; margin-top: 8px;"></div>
+                <div class="skeleton sk-card" style="height: 200px; margin-top: 16px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Home — loading state</div>
+    <div class="phone-sub">Skeleton loader replaces the spinner. Same layout as the real page so nothing jumps</div>
+  </div>
+
+</div>
+
+<div class="section-heading">Recipe details</div>
+
+<div class="grid">
+
+  <!-- Recipe details with order cards -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 5</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="screen-body" style="overflow-y: auto;">
+          <div class="recipe-hero" style="background-image: url('https://www.themealdb.com/images/media/meals/wrssvt1511556563.jpg');">
+            <div class="recipe-back">‹</div>
+            <div class="recipe-heart liked">♥</div>
+          </div>
+          <div class="recipe-body">
+            <h1 class="recipe-title">Beef Stroganoff</h1>
+            <div class="recipe-area">Russian</div>
+            <div class="recipe-stats">
+              <div class="stat-pill">
+                <div class="icon-wrap">⏱</div>
+                <div class="stat-num">35</div>
+                <div class="stat-label">MINS</div>
+              </div>
+              <div class="stat-pill">
+                <div class="icon-wrap">👥</div>
+                <div class="stat-num">3</div>
+                <div class="stat-label">SERVINGS</div>
+              </div>
+              <div class="stat-pill">
+                <div class="icon-wrap">🔥</div>
+                <div class="stat-num">200</div>
+                <div class="stat-label">CAL</div>
+              </div>
+              <div class="stat-pill">
+                <div class="icon-wrap">📚</div>
+                <div class="stat-num">&nbsp;</div>
+                <div class="stat-label">EASY</div>
+              </div>
+            </div>
+
+            <!-- THE NEW ORDER/BUY CARDS -->
+            <div class="action-card">
+              <div class="action-emoji">🍽️</div>
+              <div class="action-content">
+                <div class="action-title">Don't feel like cooking?</div>
+                <div class="action-sub">Order Beef Stroganoff now</div>
+                <div class="action-row">
+                  <button class="action-cta">Order on Zomato</button>
+                  <button class="action-more">+1 more</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-emoji">🛒</div>
+              <div class="action-content">
+                <div class="action-title">Cooking along?</div>
+                <div class="action-sub">Get the ingredients delivered</div>
+                <div class="action-row">
+                  <button class="action-cta">Buy on Blinkit</button>
+                  <button class="action-more">+3 more</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ingredients-title">Ingredients</div>
+            <div class="ingredient-row">
+              <div class="ingredient-dot"></div>
+              <div class="ingredient-text"><strong>500g</strong> beef sirloin</div>
+            </div>
+            <div class="ingredient-row">
+              <div class="ingredient-dot"></div>
+              <div class="ingredient-text"><strong>1 tbsp</strong> butter</div>
+            </div>
+            <div class="ingredient-row">
+              <div class="ingredient-dot"></div>
+              <div class="ingredient-text"><strong>1</strong> onion</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Recipe Details</div>
+    <div class="phone-sub">Two action cards inline — primary CTA + "more" link. No giant provider list</div>
+  </div>
+
+  <!-- Provider picker bottom sheet -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 6</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="screen-body" style="overflow: hidden;">
+          <div class="recipe-hero" style="background-image: url('https://www.themealdb.com/images/media/meals/wrssvt1511556563.jpg');">
+            <div class="recipe-back">‹</div>
+            <div class="recipe-heart liked">♥</div>
+          </div>
+          <div class="recipe-body">
+            <h1 class="recipe-title">Beef Stroganoff</h1>
+            <div class="recipe-area">Russian</div>
+          </div>
+          <div class="scrim"></div>
+          <div class="sheet">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-title">Buy from</div>
+            <div class="provider-row">
+              <div class="provider-logo">B</div>
+              <div class="provider-name">Blinkit</div>
+              <div class="provider-arrow">›</div>
+            </div>
+            <div class="provider-row">
+              <div class="provider-logo" style="background: #6633cc">Z</div>
+              <div class="provider-name">Zepto</div>
+              <div class="provider-arrow">›</div>
+            </div>
+            <div class="provider-row">
+              <div class="provider-logo" style="background: #ff9900">A</div>
+              <div class="provider-name">Amazon</div>
+              <div class="provider-arrow">›</div>
+            </div>
+            <div class="provider-row" style="border-bottom: none;">
+              <div class="provider-logo" style="background: #2874f0">F</div>
+              <div class="provider-name">Flipkart</div>
+              <div class="provider-arrow">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Provider picker</div>
+    <div class="phone-sub">Tap "+3 more" → bottom sheet slides up. Country-aware list (this is the India set)</div>
+  </div>
+
+</div>
+
+<div class="section-heading">User content & social</div>
+
+<div class="grid">
+
+  <!-- Profile (no Subscribe) -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 7</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen-body profile-screen">
+          <div class="profile-header">
+            <div class="profile-avatar-lg"></div>
+            <div class="profile-name">Maya Lakshmi</div>
+            <div class="profile-bio">Home cook. Sharing my grandmother's recipes from Tamil Nadu.</div>
+            <div class="profile-stats">
+              <div>
+                <div class="profile-stat-num">12</div>
+                <div class="profile-stat-label">Recipes</div>
+              </div>
+              <div>
+                <div class="profile-stat-num">238</div>
+                <div class="profile-stat-label">Followers</div>
+              </div>
+              <div>
+                <div class="profile-stat-num">47</div>
+                <div class="profile-stat-label">Following</div>
+              </div>
+            </div>
+            <div class="profile-cta">
+              <button class="button">Follow</button>
+            </div>
+          </div>
+          <div class="profile-section-title">Recipes</div>
+          <div class="recipe-list-row">
+            <div class="recipe-list-thumb" style="background-image: url('https://www.themealdb.com/images/media/meals/wrssvt1511556563.jpg');"></div>
+            <div class="recipe-list-title">Sambhar with drumsticks</div>
+          </div>
+          <div class="recipe-list-row">
+            <div class="recipe-list-thumb" style="background-image: url('https://www.themealdb.com/images/media/meals/uvuyxu1503067369.jpg');"></div>
+            <div class="recipe-list-title">Mutton biryani — Tamil style</div>
+          </div>
+          <div class="recipe-list-row">
+            <div class="recipe-list-thumb" style="background-image: url('https://www.themealdb.com/images/media/meals/sytuqu1511553755.jpg');"></div>
+            <div class="recipe-list-title">Coconut chutney</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Profile</div>
+    <div class="phone-sub">One Follow button only. Subscribe is hidden — schema kept for later</div>
+  </div>
+
+  <!-- Empty feed -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 8</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen-body">
+          <div class="empty-state">
+            <div class="empty-icon">🍳</div>
+            <div class="empty-title">Your feed is hungry</div>
+            <div class="empty-sub">Follow some chefs and their latest recipes will show up here.</div>
+            <button class="empty-cta">Browse popular recipes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Empty feed</div>
+    <div class="phone-sub">Real empty state with icon + title + sub + CTA. Never a dead-end gray screen</div>
+  </div>
+
+  <!-- Feed populated -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 9</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen-body feed">
+          <div class="feed-tab-bar">
+            <div class="feed-tab">Following</div>
+          </div>
+          <div class="feed-card">
+            <div class="feed-card-img" style="background-image: url('https://www.themealdb.com/images/media/meals/wxywrq1468235067.jpg');"></div>
+            <div class="feed-card-body">
+              <div class="feed-card-owner">
+                <div class="feed-card-avatar" style="background-image: url('https://api.dicebear.com/7.x/initials/svg?seed=ML&backgroundColor=f59e0b&textColor=ffffff');"></div>
+                <div class="feed-card-name">Maya Lakshmi</div>
+              </div>
+              <div class="feed-card-title">Sunday roast — my dad's recipe</div>
+              <div class="feed-card-desc">Slow-cooked for six hours, makes the whole house smell incredible.</div>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div class="feed-card-img" style="background-image: url('https://www.themealdb.com/images/media/meals/sytuqu1511553755.jpg');"></div>
+            <div class="feed-card-body">
+              <div class="feed-card-owner">
+                <div class="feed-card-avatar" style="background-image: url('https://api.dicebear.com/7.x/initials/svg?seed=AK&backgroundColor=525252&textColor=ffffff');"></div>
+                <div class="feed-card-name">Arjun Kapoor</div>
+              </div>
+              <div class="feed-card-title">15-minute pasta with anchovies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Following feed</div>
+    <div class="phone-sub">Single tab — Subscribing tab removed. One clean column, full-width cards</div>
+  </div>
+
+  <!-- Create recipe -->
+  <div class="phone-wrapper">
+    <div class="phone-label">Screen 10</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen-body create-screen">
+          <div class="create-title">Share a recipe</div>
+          <div class="create-label">Title</div>
+          <input class="input" placeholder="e.g. Paneer Butter Masala" />
+          <div class="create-label">Description</div>
+          <textarea class="input" placeholder="A short summary" rows="2" style="resize: none; height: 60px; font-family: inherit;"></textarea>
+          <div class="create-label">YouTube link (optional)</div>
+          <input class="input" placeholder="https://youtube.com/watch?v=..." />
+          <div class="create-label">Cuisine</div>
+          <input class="input" placeholder="Indian, Italian, Mexican..." />
+          <div class="create-label">Ingredients</div>
+          <input class="input" placeholder="Ingredient 1" />
+          <div class="create-add">+ Add ingredient</div>
+          <div class="create-label">Steps</div>
+          <textarea class="input" placeholder="Step 1" style="resize: none; height: 50px; font-family: inherit;"></textarea>
+          <div class="create-add">+ Add step</div>
+          <button class="button" style="margin-top: 16px;">Publish recipe</button>
+        </div>
+      </div>
+    </div>
+    <div class="phone-name">Create recipe</div>
+    <div class="phone-sub">"Subscriber-only" toggle removed. Form is clean and short</div>
+  </div>
+
+</div>
+
+</div>
+</body>
+</html>
